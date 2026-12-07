@@ -13,7 +13,6 @@ echo $this->NetCommonsHtml->script(
 	array(
 		'/components/tinymce/tinymce.min.js',
 		'/components/angular-ui-tinymce/src/tinymce.js',
-		'/components/simplePagination.js/jquery.simplePagination.js',
 		'/net_commons/js/color_palette_value.js',
 		'/wysiwyg/js/wysiwyg.js',
 		'/wysiwyg/js/wysiwyg_app.js',
@@ -25,12 +24,10 @@ echo $this->NetCommonsHtml->script(
 		'/wysiwyg/js/plugins/nc3_preview/plugin.js',
 		'/wysiwyg/js/plugins/titleicons/plugin.js',
 		'/wysiwyg/js/plugins/nc3_textcolor/plugin.js',
-		'/wysiwyg/js/plugins/booksearch/plugin.js',
 	)
 );
 
 $cssArray = [
-	'/components/simplePagination.js/simplePagination.css',
 	'/wysiwyg/css/tex.css',
 ];
 // mobile 時のみ CSSの適用を行う
