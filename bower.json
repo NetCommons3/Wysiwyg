@@ -10,7 +10,6 @@
   ],
   "license": "NetCommons License",
   "dependencies": {
-	  "MathJax": ">=3.0 <4.0",
-	  "jquery.simplePagination": "*"
+	  "MathJax": ">=3.0 <4.0"
   }
 }

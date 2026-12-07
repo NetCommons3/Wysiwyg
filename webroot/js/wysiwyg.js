@@ -39,7 +39,7 @@ NetCommonsApp.factory('NetCommonsWysiwyg',
               '| undo redo | alignleft aligncenter alignright ' +
               '| bullist numlist | indent outdent blockquote ' +
               '| table | hr | titleicons | tex | link unlink ' +
-              '| media booksearch nc3Image file | pastetext code nc3Preview'
+              '| media nc3Image file | pastetext code nc3Preview'
         ];
         var toolbarMobile = [
           'styleselect forecolor backcolor titleicons nc3Image'
@@ -57,7 +57,7 @@ NetCommonsApp.factory('NetCommonsWysiwyg',
           menubar: false,
           plugins: 'lists advlist nc3_textcolor nc3_colorpicker table hr titleicons ' +
               'charmap link media nc3Image code nc3Preview searchreplace ' +
-              'paste tex file booksearch',
+              'paste tex file',
           toolbar: toolbar,
 
           font_formats: 'ゴシック=Arial, Roboto, “Droid Sans”, ' +

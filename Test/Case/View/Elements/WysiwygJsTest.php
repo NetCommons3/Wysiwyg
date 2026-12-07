@@ -101,7 +101,6 @@ class WysiwygViewElementsWysiwygJsTest extends WysiwygControllerTestCase {
 			//JS
 			'/components/tinymce/tinymce.min.js',
 			'/components/angular-ui-tinymce/src/tinymce.js',
-			'/components/simplePagination.js/jquery.simplePagination.js',
 			'/color_palette_value.js',
 			'/wysiwyg.js',
 			'/wysiwyg_app.js',
@@ -113,9 +112,7 @@ class WysiwygViewElementsWysiwygJsTest extends WysiwygControllerTestCase {
 			'/plugins/nc3_preview/plugin.js',
 			'/plugins/titleicons/plugin.js',
 			'/plugins/nc3_textcolor/plugin.js',
-			'/plugins/booksearch/plugin.js',
 			//CSS
-			'/components/simplePagination.js/simplePagination.css',
 			'/tex.css',
 		);
 		foreach ($expecteds as $expected) {
