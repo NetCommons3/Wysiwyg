@@ -39,6 +39,7 @@ tinymce.PluginManager.add('nc3Preview', function(editor) {
         // new add for Mathjax //////////////////////////////////
         headHtml += '<script type="text/javascript">' +
                 'MathJax = {' +
+                    "loader: {load: ['ui/safe']}," +
                     'tex: {' +
                         "inlineMath: [['$$', '$$'], ['\\\\(', '\\\\)']]," +
                         "displayMath: [['\\\\[', '\\\\]']]" +

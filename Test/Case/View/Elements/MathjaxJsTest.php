@@ -69,12 +69,19 @@ class WysiwygViewElementsMathjaxJsTest extends WysiwygControllerTestCase {
 			'<script type="text/javascript">' .
 				'//<![CDATA[ ' .
 					'MathJax = { ' .
+						"loader: {load: ['ui/safe']}, " .
 						'tex: { ' .
 							'inlineMath: [[\'$$\', \'$$\'], [\'\\\\\\\\(\', \'\\\\\\\\)\']], ' .
 							'displayMath: [[\'\\\\\\\\[\', \'\\\\\\\\]\']] ' .
 						'} ' .
 					'}; ' .
-					'$(document).ready(function(){ MathJax.typesetPromise(); }); ' .
+					'$(document).ready(function() { ' .
+						'if (window.MathJax && MathJax.startup && MathJax.startup.promise) { ' .
+							'MathJax.startup.promise.then(function() { ' .
+								'return MathJax.typesetPromise(); ' .
+							'}); ' .
+						'} ' .
+					'}); ' .
 				'//]]>' .
 			'</script>';
 
