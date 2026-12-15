@@ -12,13 +12,18 @@
 echo $this->Html->scriptStart(array('inline' => false));
 ?>
 MathJax = {
+	loader: {load: ['ui/safe']},
 	tex: {
 		inlineMath: [['$$', '$$'], ['\\\\(', '\\\\)']],
 		displayMath: [['\\\\[', '\\\\]']]
 	}
 };
-$(document).ready(function(){
-	MathJax.typesetPromise();
+$(document).ready(function() {
+	if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+		MathJax.startup.promise.then(function() {
+			return MathJax.typesetPromise();
+		});
+	}
 });
 <?php
 echo $this->Html->scriptEnd();
@@ -26,6 +31,6 @@ echo $this->Html->scriptEnd();
 // wysiwyg呼び出し
 echo $this->NetCommonsHtml->script(
 	array(
-		'/components/MathJax/es5/tex-chtml.js',
+		'/components/MathJax/tex-chtml.js',
 	)
 );

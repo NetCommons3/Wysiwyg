@@ -119,7 +119,7 @@ class WysiwygHelper extends AppHelper {
 			'tex_icon' => $this->NetCommonsHtml->url('/wysiwyg/img/title_icons/tex.svg'),
 			// MathJax JSのリンク
 			'mathjax_js' => $this->NetCommonsHtml->url(
-				'/components/MathJax/es5/tex-chtml.js'
+				'/components/MathJax/tex-chtml.js'
 			),
 			// ファイル・画像アップロードパス
 			'file_upload_path' => $this->NetCommonsHtml->url('/wysiwyg/file/upload'),

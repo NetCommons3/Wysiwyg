@@ -14,12 +14,66 @@ tinymce.PluginManager.add('tex', function(editor, url) {
 
   };
 
-  // プレビュー表示
+  // HTMLエスケープ（< > & を含むTeXでも壊れないように）
+  var escapeHtml = function(s) {
+    return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+  };
+
+   // プレビュー表示（iframe内でMathJax 4を動かす）
   var preview = function() {
-    // TODO tinymce処理版にできるかどうか
-    var txt = $(vals.iptTextArea).val();
-    $('#tex-preview').text('$$ ' + txt + ' $$');
-    MathJax.typesetPromise();
+    var txt = $(vals.iptTextArea).val() || '';
+    var iframe = document.getElementById('tex-preview-ifr');
+    if (!iframe) {
+      console.error('Tex preview: iframe が見つかりません');
+      return false;
+    }
+    var w = iframe.contentWindow;
+
+    // 2回目以降：MathJaxは読み込み済みなので、中身だけ差し替える
+    if (w.MathJax && w.MathJax.startup && w.MathJax.typesetPromise) {
+      var box = w.document.getElementById('math');
+      var show = function() { box.style.visibility = 'visible'; };
+      w.MathJax.startup.promise = w.MathJax.startup.promise
+          .then(function() {
+            box.style.visibility = 'hidden';   // 変換中は隠す
+            w.MathJax.typesetClear([box]);
+            box.textContent = '$$ ' + txt + ' $$';
+            return w.MathJax.typesetPromise([box]);
+          })
+          .then(show, function(err) {
+            show();
+            console.error('Tex preview error:', err);
+          });
+      return false;
+    }
+
+    // 初回：MathJax入りのページを書き込む
+    var html =
+        '<!DOCTYPE html><html><head>' +
+        '<meta charset="utf-8">' +
+        '<base href="' + editor.documentBaseURI.getURI() + '">' +
+        '<script>MathJax = {' +
+            "tex: {inlineMath: [['$$', '$$'], ['\\\\(', '\\\\)']]," +
+            "displayMath: [['\\\\[', '\\\\]']]}," +
+            // 最初の変換が終わったら表示する
+            'startup: {pageReady: function() {' +
+              "var show = function() { document.getElementById('math').style.visibility = 'visible'; };" +
+              'return MathJax.startup.defaultPageReady().then(show, show);' +
+            '}}' +
+        '};<\/script>' +
+        '<script async src="' + editor.settings.nc3Configs.mathjax_js + '"><\/script>' +
+        '<style>body{margin:0;padding:5px;background:#ddd;font-size:14px;}</style>' +
+        '</head><body>' +
+        '<div id="math" style="visibility:hidden">$$ ' + escapeHtml(txt) + ' $$</div>' +
+        '</body></html>';
+
+    var doc = w.document;
+    doc.open();
+    doc.write(html);
+    doc.close();
     return false;
   };
 
@@ -46,7 +100,7 @@ tinymce.PluginManager.add('tex', function(editor, url) {
       {
         id: 'tex-text',
         type: 'textbox',
-        flex: 1,
+        minHeight: 90,
         name: 'tex',
         value: val,
         multiline: true,
@@ -62,11 +116,9 @@ tinymce.PluginManager.add('tex', function(editor, url) {
       {
         type: 'panel',
         id: 'tex-preview',
-        classes: 'reset',
-        flex: 1,
-        // TODO プレビューのスタイル(高さが変化しない。)
-        style: 'margin: 0px; padding: 5px;' +
-            ' background-color: #ddd; font-size: 14px;overflow-y: scroll;'
+        minHeight: 80,
+        html: '<iframe id="tex-preview-ifr" src="about:blank" frameborder="0"' +
+            ' style="width:100%;height:80px;border:0;background:#ddd;"></iframe>'
       }
     ];
   };
